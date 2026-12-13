@@ -1,0 +1,30 @@
+Algorithm: UDP Concurrent Time Server
+Server Side (Server.c)
+ * Start the program.
+ * Include the required header files (stdio.h, stdlib.h, string.h, unistd.h, arpa/inet.h, time.h) and define PORT as 8080.
+ * Declare a socket descriptor (sockfd), a character array buffer[1024], and two address structures (servaddr and cliaddr).
+ * Create a UDP socket using socket(AF_INET, SOCK_DGRAM, 0).
+ * Initialize servaddr with IPv4 (AF_INET), any local IP address (INADDR_ANY), and the port number converted using htons(PORT).
+ * Bind the socket to the server address and port using bind().
+ * Print a message showing that the UDP Concurrent Time Server is ready.
+ * Repeat continuously using an infinite while(1) loop:
+   * Wait for a request from a client using recvfrom(), and save the client's address in cliaddr.
+   * Call fork() to create a child process for handling the request concurrently.
+   * Inside the child process (fork() == 0):
+     * Get the current system time using time(NULL).
+     * Convert the time into a readable text format using ctime().
+     * Send the time string back to the client using sendto() with cliaddr.
+     * End the child process using exit(0).
+   * In the parent process, immediately loop back to wait for the next client request.
+ * Stop the program when manually terminated.
+Client Side (Client.c)
+ * Start the program.
+ * Include the required header files (stdio.h, stdlib.h, string.h, unistd.h, arpa/inet.h, time.h) and define PORT as 8080.
+ * Declare a socket descriptor (sockfd), a character array buffer[1024], and the server address structure (servaddr).
+ * Create a UDP socket using socket(AF_INET, SOCK_DGRAM, 0).
+ * Initialize servaddr with IPv4 (AF_INET), port 8080 using htons(PORT), and the server IP address "127.0.0.1" using inet_pton().
+ * Send the request string "TIME_REQUEST" to the server using sendto().
+ * Wait for the server's response using recvfrom() and store the received byte count in n.
+ * If n is greater than or equal to 0, place a null terminator ('\0') at buffer[n] and print the server system time.
+ * Close the socket using close(sockfd).
+ * Stop the program.

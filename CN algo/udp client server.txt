@@ -1,0 +1,35 @@
+UDP Server Algorithm
+ * Start the program.
+ * Include the required header files (stdio.h, string.h, unistd.h, stdlib.h, sys/socket.h, arpa/inet.h).
+ * Declare the socket variable (server), address structures (servAddr, client_addr), message buffers (servMsg, cliMsg), and client_struct_length.
+ * Create a UDP socket using socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP).
+ * Check if the socket value is less than 0. If yes, display an error message and exit; otherwise, display a success message.
+ * Set the server address details in servAddr:
+   * Address family: AF_INET
+   * Port number: htons(2002)
+   * IP address: inet_addr("127.0.0.1")
+ * Bind the socket to the server address and port using bind(). If bind() returns less than 0, display an error message and exit.
+ * Print messages showing that binding and listening are done.
+ * Receive a message from the client into cliMsg using recvfrom(), which also stores the client's address in client_addr. If receiving fails (< 0), display an error message and exit.
+ * Print the received client message.
+ * Copy cliMsg into servMsg using strcpy().
+ * Send servMsg back to the client using sendto() with client_addr. If sending fails (< 0), display an error message and exit.
+ * Close the server socket using close(server).
+ * Stop the program.
+UDP Client Algorithm
+ * Start the program.
+ * Include the required header files (stdio.h, string.h, unistd.h, stdlib.h, sys/socket.h, arpa/inet.h).
+ * Declare the socket variable (client), server address structure (servAddr), message buffers (servMsg, cliMsg), and server_struct_length.
+ * Create a UDP socket using socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP).
+ * Check if the socket value is less than 0. If yes, display an error message and exit; otherwise, display a success message.
+ * Set the server address details in servAddr:
+   * Address family: AF_INET
+   * Port number: htons(2002)
+   * IP address: inet_addr("127.0.0.1")
+ * Ask the user to enter a message and read it into cliMsg using fgets().
+ * Remove the newline character (\n) at the end of cliMsg using strcspn().
+ * Send cliMsg to the server using sendto(). If sending fails (< 0), display an error message and exit.
+ * Receive the server's reply into servMsg using recvfrom(). If receiving fails (< 0), display an error message and exit.
+ * Print the message received from the server.
+ * Close the client socket using close(client).
+ * Stop the program.
